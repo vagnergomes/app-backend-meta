@@ -45,8 +45,8 @@ class MetasVendasController {
 
     static async salvarMetasPorCliente(req, res) {
         try {
-            const { consultorId, consultorCod, clienteId, clienteCod, anoBase, metas } = req.body;
-            const resultado = await metasVendasServices.salvarMetasPorCliente(consultorId, consultorCod, clienteId, clienteCod, anoBase, metas);
+            const { consultorId, consultorCod, clienteId, clienteCod, unidadeCod, anoBase, metas } = req.body;
+            const resultado = await metasVendasServices.salvarMetasPorCliente(consultorId, consultorCod, clienteId, clienteCod, unidadeCod, anoBase, metas);
             res.status(200).json({ mensagem: 'Metas salvas com sucesso', resultado: resultado });
         } catch (error) {
             res.status(500).json({ error: error.message });

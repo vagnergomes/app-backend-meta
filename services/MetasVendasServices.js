@@ -92,7 +92,7 @@ class MetasVendasServices {
     }
 
     // Exemplo conceitual da rota /api/salvar-metas no Node.js
-    static async salvarMetasPorCliente(consultorId, consultorCod, clienteId, clienteCod, anoBase, metas) {
+    static async salvarMetasPorCliente(consultorId, consultorCod, clienteId, clienteCod, unidadeCod, anoBase, metas) {
         const NOME_DA_SP = 'SP_SALVAR_METAS_POR_CLIENTE';
         const conexao = new connection();
         await conexao.conectar();
@@ -109,6 +109,7 @@ class MetasVendasServices {
                     request.input('ConsultorCod', sql.VarChar(20), consultorCod)
                     request.input('ClienteID', sql.Int, clienteId)
                     request.input('ClienteCod', sql.VarChar(20), clienteCod)
+                    request.input('UnidadeCod', sql.VarChar(20), unidadeCod)
                     request.input('AnoBase', sql.Int, anoBase)
                     request.input('IDMetaRef', sql.Int, meta.IDMetaRef) // FK da tabela de referência
                     request.input('ValorMeta', sql.Decimal(18, 2), meta.ValorMeta)

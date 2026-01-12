@@ -13,12 +13,12 @@ class ClientesController {
 
     static async getClientesPorConsultor(req, res) {
         try {
-            const { consultor_cod } = req.params
+            const { consultor_cod, unidade_cod } = req.params
             if (!consultor_cod) {
                 return res.status(400).json({ mensagem: 'Parâmentro de consulta não encontrado: unidade_cod' });
             }
 
-            const coms = await clientesServices.getClientesPorConsultor(consultor_cod);
+            const coms = await clientesServices.getClientesPorConsultor(consultor_cod, unidade_cod);
 
             res.status(200).json(coms);
 

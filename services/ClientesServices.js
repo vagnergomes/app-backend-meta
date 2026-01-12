@@ -17,14 +17,15 @@ class ComissaoServices {
     }
   };
 
-  static async getClientesPorConsultor(consultor_cod) {
+  static async getClientesPorConsultor(consultor_cod, unidade_cod) {
     try {
       const conexao = new connection();
       await conexao.conectar();
-      const query = 'SELECT  *  FROM VW_TCA_CLIENTES WHERE CONSULTOR_COD = @consultor_cod';
+      const query = 'SELECT * FROM VW_TCA_CLIENTES WHERE CONSULTOR_COD = @consultor_cod and UNIDADE_COD = @unidade_cod';
 
       const request = conexao.pool.request();
       request.input('consultor_cod', sql.VarChar, consultor_cod);
+      request.input('unidade_cod', sql.VarChar, unidade_cod);
 
       const result = await request.query(query)
 
